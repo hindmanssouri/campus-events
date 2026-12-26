@@ -182,22 +182,3 @@ Dynamic event and attendee text is rendered with `textContent` instead of raw HT
 Development checks covered the main registration and management flows, combined search/filter/sort, empty states, duplicate prevention, full events, capacity reduction protection, cancellation, deletion of related bookings, and persistence after refresh. Desktop and narrow-screen layouts were checked visually.
 
 The popup changes were checked for registration submission, duplicate feedback, event editing, form restoration, and Add-form collapse. Short-description previews were checked against the complete Details text. Isolated JavaScript tests checked missing/empty/invalid saved data and initial JSON loading failures; these tests did not alter browser data.
-
-
-## Publish on GitHub Pages
-
-1. Create a public GitHub repository, for example `campus-events`.
-2. Upload the contents of this folder so `index.html`, `css/`, `js/` and `data/` are at the repository root. Do not upload the containing ZIP itself.
-3. Commit the files to the `main` branch.
-4. Open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
-5. Wait for the Pages deployment to finish. GitHub displays the website URL on that same page.
-
-The empty `.nojekyll` file disables Jekyll processing. All application asset and data paths are relative, so the project works under a GitHub Pages repository subpath. No build command, secret, server, or dependency installation is needed for deployment.
-
-Official instructions: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
-
-`package.json` and `serve.py` are optional local preview helpers. You can still use the Python command in the Run section without either helper.
-
-## Redesign verification
-
-Browser checks covered saving favorites and restoring them after reload, the saved-only filter, surprise selection, registration, case-insensitive duplicate rejection, registration restoration after reload, editing without duplicate cards, and cancellation. A 375-pixel iframe check confirmed one-column cards, no horizontal overflow, working mobile navigation, and a registration popup that fits the viewport. JavaScript syntax was also checked with `node --check js/app.js`.
